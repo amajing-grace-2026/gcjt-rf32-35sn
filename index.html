@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tes Minat & Bakat</title>
+<meta name="description" content="Tes minat dan bakat untuk siswa SD, SMP, dan SMA, lengkap dengan penjelasan tiap jawaban.">
+<meta name="theme-color" content="#6366f1">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<header>
+  <h1 id="judul">Tes Minat & Bakat</h1>
+  <p class="mut" id="subjudul">Pilih jenjang sekolahmu dulu, lalu tekan Berikutnya.</p>
+</header>
+
+<main>
+  <!-- 1. pilih jenjang -->
+  <section id="pilih">
+    <div class="pilih-jenjang" role="group" aria-label="Pilih jenjang">
+      <button type="button" class="kartu-jenjang" data-j="sd" aria-pressed="false">
+        <span class="ikon">🧒</span>
+        <b>SD</b>
+        <span>Soal sederhana dengan bahasa yang mudah dipahami.</span>
+        <span class="lama">12 soal · sekitar 5 menit</span>
+      </button>
+      <button type="button" class="kartu-jenjang" data-j="smp" aria-pressed="false">
+        <span class="ikon">🧑</span>
+        <b>SMP</b>
+        <span>Tentang kebiasaan, pelajaran, dan kegiatan yang kamu suka.</span>
+        <span class="lama">16 soal · sekitar 8 menit</span>
+      </button>
+      <button type="button" class="kartu-jenjang" data-j="sma" aria-pressed="false">
+        <span class="ikon">🎓</span>
+        <b>SMA</b>
+        <span>Soal situasi nyata. Hasilnya juga memberi contoh jurusan dan bidang yang sejalan.</span>
+        <span class="lama">20 soal · sekitar 12 menit</span>
+      </button>
+    </div>
+    <div class="nav">
+      <span></span>
+      <button class="btn utama" id="btnPilih" disabled>Berikutnya →</button>
+    </div>
+    <div class="kartu iklan" id="iklan1" style="margin-top:20px"></div>
+    <p class="promo">Promosi · Amajing Labs</p>
+  </section>
+
+  <!-- 2. soal -->
+  <section id="soal" class="sembunyi">
+    <div class="baris"><span class="mut" id="infoSoal"></span><span class="mut" id="infoJenjang"></span></div>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <div class="kartu">
+      <p id="teksSoal" style="font-size:17px;font-weight:600;margin:0"></p>
+      <div class="opsi" id="opsi"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">← Sebelumnya</button>
+      <button class="btn utama" id="btnNext" disabled>Berikutnya →</button>
+    </div>
+    <div class="nav" style="justify-content:center">
+      <button class="btn" id="btnGanti">Ganti jenjang</button>
+    </div>
+  </section>
+
+  <!-- 3. hasil -->
+  <section id="hasil" class="sembunyi">
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Minat utamamu</div>
+      <div style="font-size:30px;font-weight:700;line-height:1.25" id="namaUtama"></div>
+      <p class="ringkas" id="ringkasUtama"></p>
+      <div class="mut" id="pendampingTeks"></div>
+    </div>
+
+    <h2>Peta minatmu</h2>
+    <div class="kartu" id="daftarTipe"></div>
+
+    <h2>Penjelasan hasilmu</h2>
+    <div class="kartu" id="kenapa"></div>
+
+    <h2>Bakat dan saran untukmu</h2>
+    <div class="kartu" id="detailUtama"></div>
+
+    <h2>Analisa jawabanmu, soal per soal</h2>
+    <p class="mut">Setiap jawaban punya penjelasannya sendiri. Tidak ada jawaban yang salah. Penjelasan ini membantumu memahami pola pilihanmu.</p>
+    <div class="kartu" id="analisa"></div>
+
+    <div class="kartu" style="text-align:center">
+      <b>Ajak temanmu mencoba tes ini</b>
+      <div class="share">
+        <button class="btn utama" id="btnShare">📤 Bagikan</button>
+        <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn" id="btnSalinLink">Salin link</button>
+      </div>
+    </div>
+
+    <p class="mut" id="catatanAkhir" style="margin-top:14px"></p>
+
+    <div class="kartu iklan" id="iklan2"></div>
+    <p class="promo">Promosi · Amajing Labs</p>
+
+    <div class="nav">
+      <button class="btn" id="btnUlang">Ulangi tes</button>
+      <button class="btn" id="btnGanti2">Ganti jenjang</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <b>Amajing Labs</b>.</p>
+  <p>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> ·
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </p>
+  <p>Tes ini alat refleksi untuk mengenali minat dan bakat, bukan diagnosis psikologis. Semua jawaban disimpan hanya di perangkat ini.</p>
+</footer>
+<div id="toast" class="sembunyi"></div>
+
+<script src="iklan.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  // Pilih jenjang dulu. Soal jenjang itu dimuat setelah tombol Berikutnya ditekan.
+  var pilihan = null;
+  var kartu = document.querySelectorAll('.kartu-jenjang');
+  var btnPilih = document.getElementById('btnPilih');
+  Array.prototype.forEach.call(kartu, function (el) {
+    el.onclick = function () {
+      pilihan = el.getAttribute('data-j');
+      Array.prototype.forEach.call(kartu, function (x) { x.setAttribute('aria-pressed', x === el ? 'true' : 'false'); });
+      btnPilih.disabled = false;
+    };
+  });
+  btnPilih.onclick = function () {
+    if (!pilihan) return;
+    var s = document.createElement('script');
+    s.src = 'soal-' + pilihan + '.js';
+    s.onload = function () { window.startTes(window.TES); };
+    s.onerror = function () { alert('Soal belum bisa dimuat. Coba muat ulang halaman.'); };
+    document.body.appendChild(s);
+  };
+  buatIklan(document.getElementById('iklan1'));
+})();
+</script>
+</body>
+</html>
