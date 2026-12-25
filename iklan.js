@@ -11,14 +11,14 @@
     { nama: 'Amajing Defender', sampul: 'sampul/tower.jpg', url: GH + 'wm9d-83sq-y1cx/', desk: 'Pasang menara dan hentikan gelombang musuh. Strategi kamu yang menang.' },
     { nama: 'Toko Komputer', sampul: 'sampul/toko.jpg', url: GH + 'ti35-1ipi-t3en/', desk: 'Mulai jadi sales, lalu manajer, lalu pemilik toko laptop.' },
     { nama: 'Warung Kopi Naik Kelas', sampul: 'sampul/warung.jpg', url: GH + 'ul8v-ddod-vdh3/', desk: 'Dari gerobak kopi sampai punya kafe sendiri.' },
-    { nama: 'Dunia Awal', sampul: 'sampul/dunia.jpg', url: GH + 'dunia-awal/', desk: 'Simulasi Adam dan Hawa. Lihat peradaban tumbuh dari nol.' }
+    { nama: 'Dunia Awal', sampul: 'sampul/dunia.jpg', hp: 'sampul/dunia-hp.jpg', url: GH + 'dunia-awal/', desk: 'Simulasi Adam dan Hawa. Lihat peradaban tumbuh dari nol.' }
   ];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function slideGame(g) {
     return '<a class="slide" href="' + esc(g.url) + '" target="_blank" rel="noopener" aria-label="Main ' + esc(g.nama) + '">' +
-      '<div class="iklan-gambar"><img src="' + esc(g.sampul) + '" alt="Sampul ' + esc(g.nama) + '"></div>' +
+      '<div class="iklan-gambar"><picture>' + (g.hp ? '<source media="(max-width:640px)" srcset="' + esc(g.hp) + '">' : '') + '<img src="' + esc(g.sampul) + '" alt="Sampul ' + esc(g.nama) + '"></picture></div>' +
       '<div class="iklan-teks"><span class="label">Gratis · Amajing Portal</span>' +
       '<b>' + esc(g.nama) + '</b><span>' + esc(g.desk) + '</span>' +
       '<span class="cta">Main sekarang →</span></div></a>';
