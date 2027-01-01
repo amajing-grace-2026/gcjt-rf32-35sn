@@ -7,7 +7,7 @@
   var GAMES = [
     { nama: 'Sentracom', sampul: PORTAL + 'sampul/sentracom.jpg?v=30', url: GH + '5d4i-5ngk-yf9r/', desk: 'Kuat angkat berapa PC? Lari, jual, dan ramaikan toko komputer Sentracom Jajag.' },
     { nama: 'Sky Golden Condotel', sampul: PORTAL + 'sampul/hotel.jpg?v=30', url: GH + 'GoldenSkyCondotel/', desk: '1 kamar jadi hotel! Terima tamu dan bangun sampai setinggi langit.' },
-    { nama: 'Neon Rush', sampul: PORTAL + 'sampul/neon.jpg?v=30', url: GH + 'Gamebalap/', desk: 'Nitro penuh. Berani? Balap mobil 3D di jalanan kota Malang.' },
+    { nama: 'Neon Rush', sampul: PORTAL + 'sampul/neon.jpg?v=30', url: GH + 'Gamebalap/?map=malang', desk: 'Nitro penuh. Berani? Balap mobil 3D di jalanan kota Malang.' },
     { nama: 'Ngebut Malang', sampul: PORTAL + 'sampul/ngebut.jpg?v=30', url: GH + '9g6v-wpau-xb59/', desk: 'Salip semuanya! Balap motor di jalan asli Malang.' },
     { nama: 'Ojek Hujan', sampul: PORTAL + 'sampul/ojek.jpg?v=30', url: GH + '5gcx-64k1-i1w1/', desk: 'Awas tergelincir! Antar penumpang di tengah badai.' },
     { nama: 'Amajing Defender', sampul: PORTAL + 'sampul/tower.jpg?v=30', url: GH + 'wm9d-83sq-y1cx/', desk: 'Tahan naga ini! Susun pahlawan, jaga bentengmu.' },
