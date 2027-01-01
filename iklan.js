@@ -5,17 +5,18 @@
   var GH = 'https://amajing-grace-2026.github.io/';
   var PORTAL = GH + '5bip-xdq3-ghj1/';
   var GAMES = [
-    { nama: 'Neon Rush', sampul: PORTAL + 'sampul/neon.jpg?v=26', url: GH + 'Gamebalap/', desk: 'Nitro penuh. Berani? Balap mobil 3D di jalanan kota Malang.' },
-    { nama: 'Ngebut Malang', sampul: PORTAL + 'sampul/ngebut.jpg?v=26', url: GH + '9g6v-wpau-xb59/', desk: 'Salip semuanya! Balap motor di jalan asli Malang.' },
-    { nama: 'Ojek Hujan', sampul: PORTAL + 'sampul/ojek.jpg?v=26', url: GH + '5gcx-64k1-i1w1/', desk: 'Awas tergelincir! Antar penumpang di tengah badai.' },
-    { nama: 'Amajing Defender', sampul: PORTAL + 'sampul/tower.jpg?v=26', url: GH + 'wm9d-83sq-y1cx/', desk: 'Tahan naga ini! Susun pahlawan, jaga bentengmu.' },
-    { nama: 'Toko Komputer', sampul: PORTAL + 'sampul/toko.jpg?v=26', url: GH + 'ti35-1ipi-t3en/', desk: 'Tokomu diserbu! Layani, jual, dan besarkan tokomu.' },
-    { nama: 'Warung Kopi Naik Kelas', sampul: PORTAL + 'sampul/warung.jpg?v=26', url: GH + 'ul8v-ddod-vdh3/', desk: 'Gerobak jadi kafe! Racik kopi sampai antre panjang.' },
-    { nama: 'Dunia Awal', sampul: PORTAL + 'sampul/dunia.jpg?v=26', url: GH + 'dunia-awal/', desk: 'Dari hutan jadi kota. Kamu penjaganya sejak zaman batu.' }
+    { nama: 'Sky Golden Condotel', sampul: PORTAL + 'sampul/hotel.jpg?v=28', url: GH + 'GoldenSkyCondotel/', desk: '1 kamar jadi hotel! Terima tamu dan bangun sampai setinggi langit.' },
+    { nama: 'Neon Rush', sampul: PORTAL + 'sampul/neon.jpg?v=28', url: GH + 'Gamebalap/', desk: 'Nitro penuh. Berani? Balap mobil 3D di jalanan kota Malang.' },
+    { nama: 'Ngebut Malang', sampul: PORTAL + 'sampul/ngebut.jpg?v=28', url: GH + '9g6v-wpau-xb59/', desk: 'Salip semuanya! Balap motor di jalan asli Malang.' },
+    { nama: 'Ojek Hujan', sampul: PORTAL + 'sampul/ojek.jpg?v=28', url: GH + '5gcx-64k1-i1w1/', desk: 'Awas tergelincir! Antar penumpang di tengah badai.' },
+    { nama: 'Amajing Defender', sampul: PORTAL + 'sampul/tower.jpg?v=28', url: GH + 'wm9d-83sq-y1cx/', desk: 'Tahan naga ini! Susun pahlawan, jaga bentengmu.' },
+    { nama: 'Toko Komputer', sampul: PORTAL + 'sampul/toko.jpg?v=28', url: GH + 'ti35-1ipi-t3en/', desk: 'Tokomu diserbu! Layani, jual, dan besarkan tokomu.' },
+    { nama: 'Warung Kopi Naik Kelas', sampul: PORTAL + 'sampul/warung.jpg?v=28', url: GH + 'ul8v-ddod-vdh3/', desk: 'Gerobak jadi kafe! Racik kopi sampai antre panjang.' },
+    { nama: 'Dunia Awal', sampul: PORTAL + 'sampul/dunia.jpg?v=28', url: GH + 'dunia-awal/', desk: 'Dari hutan jadi kota. Kamu penjaganya sejak zaman batu.' }
   ];
 
   // gambar dan video banner diambil langsung dari portal: ganti di sana, halaman ini ikut berubah
-  (function () { var s = document.createElement('script'); s.src = PORTAL + 'iklan/gerak.js?v=26'; document.head.appendChild(s); })();
+  (function () { var s = document.createElement('script'); s.src = PORTAL + 'iklan/gerak.js?v=28'; document.head.appendChild(s); })();
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
