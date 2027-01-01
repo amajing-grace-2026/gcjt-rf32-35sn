@@ -5,20 +5,23 @@
   var GH = 'https://amajing-grace-2026.github.io/';
   var PORTAL = GH + '5bip-xdq3-ghj1/';
   var GAMES = [
-    { nama: 'Neon Rush', sampul: 'sampul/neon.jpg', url: GH + 'Gamebalap/', desk: 'Balap mobil 3D di jalanan kota Malang. Kumpulkan uang, beli mobil baru.' },
-    { nama: 'Ngebut Malang', sampul: 'sampul/ngebut.jpg', url: GH + '9g6v-wpau-xb59/', desk: 'Balap motor dari sudut pandang pengendara, di jalan asli Malang.' },
-    { nama: 'Ojek Hujan', sampul: 'sampul/ojek.jpg', url: GH + '5gcx-64k1-i1w1/', desk: 'Antar penumpang di tengah hujan. Awas jalan licin!' },
-    { nama: 'Amajing Defender', sampul: 'sampul/tower.jpg', url: GH + 'wm9d-83sq-y1cx/', desk: 'Pasang menara dan hentikan gelombang musuh. Strategi kamu yang menang.' },
-    { nama: 'Toko Komputer', sampul: 'sampul/toko.jpg', url: GH + 'ti35-1ipi-t3en/', desk: 'Mulai jadi sales, lalu manajer, lalu pemilik toko laptop.' },
-    { nama: 'Warung Kopi Naik Kelas', sampul: 'sampul/warung.jpg', url: GH + 'ul8v-ddod-vdh3/', desk: 'Dari gerobak kopi sampai punya kafe sendiri.' },
-    { nama: 'Dunia Awal', sampul: 'sampul/dunia.jpg', hp: 'sampul/dunia-hp.jpg', url: GH + 'dunia-awal/', desk: 'Simulasi Adam dan Hawa. Lihat peradaban tumbuh dari nol.' }
+    { nama: 'Neon Rush', sampul: PORTAL + 'sampul/neon.jpg?v=26', url: GH + 'Gamebalap/', desk: 'Nitro penuh. Berani? Balap mobil 3D di jalanan kota Malang.' },
+    { nama: 'Ngebut Malang', sampul: PORTAL + 'sampul/ngebut.jpg?v=26', url: GH + '9g6v-wpau-xb59/', desk: 'Salip semuanya! Balap motor di jalan asli Malang.' },
+    { nama: 'Ojek Hujan', sampul: PORTAL + 'sampul/ojek.jpg?v=26', url: GH + '5gcx-64k1-i1w1/', desk: 'Awas tergelincir! Antar penumpang di tengah badai.' },
+    { nama: 'Amajing Defender', sampul: PORTAL + 'sampul/tower.jpg?v=26', url: GH + 'wm9d-83sq-y1cx/', desk: 'Tahan naga ini! Susun pahlawan, jaga bentengmu.' },
+    { nama: 'Toko Komputer', sampul: PORTAL + 'sampul/toko.jpg?v=26', url: GH + 'ti35-1ipi-t3en/', desk: 'Tokomu diserbu! Layani, jual, dan besarkan tokomu.' },
+    { nama: 'Warung Kopi Naik Kelas', sampul: PORTAL + 'sampul/warung.jpg?v=26', url: GH + 'ul8v-ddod-vdh3/', desk: 'Gerobak jadi kafe! Racik kopi sampai antre panjang.' },
+    { nama: 'Dunia Awal', sampul: PORTAL + 'sampul/dunia.jpg?v=26', url: GH + 'dunia-awal/', desk: 'Dari hutan jadi kota. Kamu penjaganya sejak zaman batu.' }
   ];
+
+  // gambar dan video banner diambil langsung dari portal: ganti di sana, halaman ini ikut berubah
+  (function () { var s = document.createElement('script'); s.src = PORTAL + 'iklan/gerak.js?v=26'; document.head.appendChild(s); })();
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function slideGame(g) {
     return '<a class="slide" href="' + esc(g.url) + '" target="_blank" rel="noopener" aria-label="Main ' + esc(g.nama) + '">' +
-      '<div class="iklan-gambar"><picture>' + (g.hp ? '<source media="(max-width:640px)" srcset="' + esc(g.hp) + '">' : '') + '<img src="' + esc(g.sampul) + '" alt="Sampul ' + esc(g.nama) + '"></picture></div>' +
+      '<div class="iklan-gambar"><img data-gerak src="' + esc(g.sampul) + '" width="960" height="540" alt="Sampul ' + esc(g.nama) + '"></div>' +
       '<div class="iklan-teks"><span class="label">Gratis · Amajing Portal</span>' +
       '<b>' + esc(g.nama) + '</b><span>' + esc(g.desk) + '</span>' +
       '<span class="cta">Main sekarang →</span></div></a>';
